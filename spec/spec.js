@@ -24,6 +24,18 @@ describe("Valid New Zealand Tax Numbers", function () {
   it("should pass IRD number 136-410-132", function () {
     expect(validator.isValidIRDNumber("136-410-132")).toBe(true);
   });
+
+  it("should pass IRD number above the previous limit 150000009", function () {
+    expect(validator.isValidIRDNumber("150000009")).toBe(true);
+  });
+
+  it("should pass IRD number above the previous limit 155-000-007", function () {
+    expect(validator.isValidIRDNumber("155-000-007")).toBe(true);
+  });
+
+  it("should pass the highest valid IRD number below the new limit 199999990", function () {
+    expect(validator.isValidIRDNumber("199999990")).toBe(true);
+  });
 });
 describe("Invalid New Zealand Tax Numbers", function () {
   it("should reject bad checkdigit 136410133", function () {
@@ -35,6 +47,12 @@ describe("Invalid New Zealand Tax Numbers", function () {
   });
   it("should reject valid IRD number with bad dashes 136410-132", function () {
     expect(validator.isValidIRDNumber("136410-132")).toBe(false);
+  });
+  it("should reject IRD number above the new limit 200000005", function () {
+    expect(validator.isValidIRDNumber("200000005")).toBe(false);
+  });
+  it("should reject IRD number above the new limit 210-000-003", function () {
+    expect(validator.isValidIRDNumber("210-000-003")).toBe(false);
   });
   it("should reject long IRD number 0136410132", function () {
     expect(validator.isValidIRDNumber("0136410132")).toBe(false);

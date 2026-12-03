@@ -47,7 +47,7 @@ The IRD number format used by Inland Revenue is an eight or nine digit number co
 The following steps are to be performed:
 
 * Check the valid range
-    * If the IRD number is < 10-000-000 or > 150-000-000 then the number is invalid. This step ensures that the IRD number is in the already issued range, or is in the range expected to be issued in the next 10 years.
+    * If the IRD number is < 10-000-000 or > 200-000-000 then the number is invalid. This step ensures that the IRD number is in the already issued range, or is in the range expected to be issued in the next 10 years.
 * Form the eight digit base number
     * Remove the trailing check digit.
     * If the resulting number is seven digits long, pad to eight digits by adding a leading zero.
